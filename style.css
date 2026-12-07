@@ -1,0 +1,361 @@
+/* 1. PALETTE DE COULEURS DOUCES (Mode Clair par défaut) */
+:root {
+  --bg-color: #faf8f5;       /* Fond crème chaud très doux pour les yeux */
+  --card-bg: #ffffff;        /* Blanc pur léger pour les cartes */
+  --text-main: #2c2a29;      /* Brun-anthracite doux (moins dur que le noir pur) */
+  --text-muted: #6b6661;     /* Gris chaud pour les dates et sous-titres */
+  --primary: #3d6b5e;        /* Vert sauge profond et naturel */
+  --primary-hover: #2f5449;  /* Vert sauge plus foncé au survol */
+  --accent-warm: #c87d55;    /* Touche terracotta douce */
+  --border-color: #e8e2d9;   /* Bordure sable très légère */
+  --tag-bg: #eef4f1;         /* Fond vert sauge très pâle pour les badges */
+  --tag-text: #2f5449;       /* Texte vert sauge foncé */
+}
+
+/* Mode Sombre (Chaleureux et reposant le soir) */
+body.dark-mode {
+  --bg-color: #1c1b1a;       /* Gris-brun ardoise chaud */
+  --card-bg: #262422;        /* Surface des cartes légèrement relevée */
+  --text-main: #f2efe9;      /* Blanc cassé doux */
+  --text-muted: #a8a29a;     /* Gris sable */
+  --primary: #6fa393;        /* Vert sauge lumineux */
+  --primary-hover: #84b5a6;
+  --accent-warm: #dda07d;
+  --border-color: #383532;
+  --tag-bg: #2a3b36;
+  --tag-text: #a9d1c5;
+}
+
+/* 2. RÉGLAGES GÉNÉRAUX */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  line-height: 1.65;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* 3. BARRE DE NAVIGATION */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--card-bg);
+  border-bottom: 1px solid var(--border-color);
+  padding: 0.9rem 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.logo {
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.logo span {
+  color: var(--accent-warm);
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--text-main);
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover {
+  color: var(--primary);
+}
+
+/* 4. CONTENEUR & TITRES */
+.container {
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem;
+}
+
+.section {
+  margin-bottom: 3.5rem;
+  scroll-margin-top: 85px;
+}
+
+h2 {
+  font-size: 1.55rem;
+  margin-bottom: 1.3rem;
+  border-left: 4px solid var(--accent-warm);
+  padding-left: 0.8rem;
+}
+
+.sub-heading {
+  font-size: 1.1rem;
+  margin-bottom: 0.9rem;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* 5. SECTION INTRODUCTION (HERO) */
+.hero-card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 2.2rem;
+  display: flex;
+  align-items: center;
+  gap: 2.2rem;
+  flex-wrap: wrap;
+  box-shadow: 0 4px 16px rgba(44, 42, 41, 0.04);
+}
+
+.profile-photo {
+  width: 165px;
+  height: 165px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center top; /* Centre bien le visage */
+  border: 4px solid var(--primary);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.hero-content {
+  flex: 1;
+  min-width: 260px;
+}
+
+.hero-content h1 {
+  font-size: 1.75rem;
+  margin-bottom: 0.3rem;
+}
+
+.role {
+  color: var(--primary);
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.intro-text {
+  margin-bottom: 1.4rem;
+  color: var(--text-main);
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+
+/* 6. CARTES & GRILLES */
+.card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 3px 10px rgba(44, 42, 41, 0.03);
+}
+
+.about-card p {
+  margin-bottom: 1rem;
+}
+
+.about-card p:last-child {
+  margin-bottom: 0;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.3rem;
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.6rem;
+}
+
+.date {
+  font-size: 0.85rem;
+  color: var(--accent-warm);
+  font-weight: 600;
+}
+
+.meta {
+  font-size: 0.9rem;
+  margin-top: 0.6rem;
+  color: var(--text-muted);
+}
+
+/* 7. GALERIE PHOTOS */
+.gallery-card {
+  padding: 0;
+  overflow: hidden;
+}
+
+.gallery-img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  display: block;
+}
+
+.gallery-caption {
+  padding: 1.1rem 1.3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.gallery-caption span {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* 8. TAGS, LISTES & BOUTONS */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.9rem;
+}
+
+.tag {
+  background-color: var(--tag-bg);
+  color: var(--tag-text);
+  padding: 0.35rem 0.85rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.clean-list {
+  list-style-position: inside;
+  margin-top: 0.9rem;
+  color: var(--text-muted);
+  font-size: 0.93rem;
+}
+
+.clean-list li {
+  margin-bottom: 0.4rem;
+}
+
+.btn-outline, .btn-primary {
+  cursor: pointer;
+  padding: 0.55rem 1.15rem;
+  border-radius: 8px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  border: 1px solid var(--border-color);
+  background-color: var(--card-bg);
+  color: var(--text-main);
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.btn-outline:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-hover);
+}
+
+/* 9. CONTACT & FOOTER */
+.contact-box {
+  text-align: center;
+  padding: 2rem 1.5rem;
+}
+
+.location {
+  margin-top: 0.6rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.quick-links {
+  display: flex;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  margin-top: 1.2rem;
+}
+
+.center-links {
+  justify-content: center;
+}
+
+.badge-link {
+  text-decoration: none;
+  background-color: var(--tag-bg);
+  color: var(--tag-text);
+  padding: 0.5rem 1.1rem;
+  border-radius: 20px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  transition: transform 0.2s, background-color 0.2s;
+}
+
+.badge-link:hover {
+  transform: translateY(-2px);
+  background-color: var(--primary);
+  color: #ffffff;
+}
+
+.contact-actions {
+  margin-top: 1.2rem;
+}
+
+.feedback-msg {
+  display: block;
+  margin-top: 0.8rem;
+  color: var(--primary);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.footer {
+  text-align: center;
+  padding: 1.5rem;
+  border-top: 1px solid var(--border-color);
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.profile-photo {
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 20%; /* Ajuste la hauteur pour centrer le visage */
+  border: 4px solid var(--primary);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
