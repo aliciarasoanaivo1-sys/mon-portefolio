@@ -1,24 +1,24 @@
-/* 1. PALETTE DE COULEURS DOUCES (Mode Clair par défaut) */
+/* 1. PALETTE DE COULEURS (Mode Clair par défaut) */
 :root {
-  --bg-color: #faf8f5;       /* Fond crème chaud très doux pour les yeux */
-  --card-bg: #ffffff;        /* Blanc pur léger pour les cartes */
-  --text-main: #2c2a29;      /* Brun-anthracite doux (moins dur que le noir pur) */
-  --text-muted: #6b6661;     /* Gris chaud pour les dates et sous-titres */
-  --primary: #3d6b5e;        /* Vert sauge profond et naturel */
-  --primary-hover: #2f5449;  /* Vert sauge plus foncé au survol */
-  --accent-warm: #c87d55;    /* Touche terracotta douce */
-  --border-color: #e8e2d9;   /* Bordure sable très légère */
-  --tag-bg: #eef4f1;         /* Fond vert sauge très pâle pour les badges */
-  --tag-text: #2f5449;       /* Texte vert sauge foncé */
+  --bg-color: #faf8f5;       /* Background-color */
+  --card-bg: #ffffff;        /* Background des cartes */
+  --text-main: #2c2a29;      /* coleur des textes */
+  --text-muted: #6b6661;     /* couleurs des sous-titres */
+  --primary: #3d6b5e;        /* couleur des boutons primaires */
+  --primary-hover: #2f5449;  /* hover des boutons primaires */
+  --accent-warm: #c87d55;    /* Couleur des dates */
+  --border-color: #e8e2d9;   /* Bordure des cartes */
+  --tag-bg: #eef4f1;         /* Background des tags */
+  --tag-text: #2f5449;       /* couleur du texte des tags */
 }
 
-/* Mode Sombre (Chaleureux et reposant le soir) */
+/* Mode Sombre */
 body.dark-mode {
-  --bg-color: #1c1b1a;       /* Gris-brun ardoise chaud */
-  --card-bg: #262422;        /* Surface des cartes légèrement relevée */
-  --text-main: #f2efe9;      /* Blanc cassé doux */
-  --text-muted: #a8a29a;     /* Gris sable */
-  --primary: #6fa393;        /* Vert sauge lumineux */
+  --bg-color: #1c1b1a;       /* Background-color */
+  --card-bg: #262422;        /* Background des cartes */
+  --text-main: #f2efe9;      /* Texte principal */
+  --text-muted: #a8a29a;     /* Texte secondaire */
+  --primary: #6fa393;        /* Couleur des boutons primaires */
   --primary-hover: #84b5a6;
   --accent-warm: #dda07d;
   --border-color: #383532;
@@ -127,15 +127,7 @@ h2 {
   box-shadow: 0 4px 16px rgba(44, 42, 41, 0.04);
 }
 
-.profile-photo {
-  width: 165px;
-  height: 165px;
-  border-radius: 50%;
-  object-fit: cover;
-  object-position: center top; /* Centre bien le visage */
-  border: 4px solid var(--primary);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-}
+
 
 .hero-content {
   flex: 1;
