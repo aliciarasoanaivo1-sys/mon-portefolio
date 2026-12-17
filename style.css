@@ -42,7 +42,6 @@ body {
   background-color: var(--bg-color);
   color: var(--text-main);
   line-height: 1.65;
-  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 /* 3. BARRE DE NAVIGATION */
@@ -103,8 +102,8 @@ body {
 h2 {
   font-size: 1.55rem;
   margin-bottom: 1.3rem;
-  border-left: 4px solid var(--accent-warm);
   padding-left: 0.8rem;
+  color: var(--accent-warm);
 }
 
 .sub-heading {
@@ -145,10 +144,6 @@ h2 {
   margin-bottom: 1rem;
 }
 
-.intro-text {
-  margin-bottom: 1.4rem;
-  color: var(--text-main);
-}
 
 .hero-buttons {
   display: flex;
@@ -347,7 +342,49 @@ h2 {
   height: 190px;
   border-radius: 50%;
   object-fit: cover;
-  object-position: center 20%; /* Ajuste la hauteur pour centrer le visage */
+  object-position: center 50%; /* Ajuste la hauteur pour centrer le visage */
   border: 4px solid var(--primary);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* Le conteneur de la carte */
+.gallery-card {
+  position: relative;       /* Sert de repère pour le figcaption */
+  overflow: hidden;         /* Cache tout ce qui dépasse des coins arrondis */
+  margin: 0;                /* Enlève la marge par défaut de la balise <figure> */
+  padding: 0;               /* Évite un espace blanc si ta classe .card a un padding */
+  cursor: pointer;
+}
+
+/* L'image */
+.gallery-card img {
+  width: 100%;
+  height: 280px;            /* Tu peux ajuster la hauteur selon ton goût */
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+/* La légende superposée (cachée par défaut) */
+.gallery-caption {
+  position: absolute;
+  inset: 0;                 /* Recouvre toute l'image */
+  background: rgba(0, 0, 0, 0.72); /* Fond sombre semi-transparent */
+  color: #ffffff;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end; /* Place le texte en bas de la photo */
+  gap: 6px;
+  opacity: 0;               /* Invisible au repos */
+  transition: opacity 0.3s ease;
+}
+
+/* --- Effet au survol --- */
+.gallery-card:hover .gallery-caption {
+  opacity: 1;               /* Fait apparaître le texte */
+}
+
+.gallery-card:hover img {
+  transform: scale(1.05);   /* Petit zoom fluide sur la photo */
 }
